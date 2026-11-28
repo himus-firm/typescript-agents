@@ -22,6 +22,17 @@ pnpm run typecheck    # TypeScript noEmit across all packages
 pnpm run build        # tsc across all packages
 pnpm run test         # vitest unit projects across all packages
 pnpm run test:e2e     # vitest e2e projects (requires OPENROUTER_API_KEY)
+pnpm run bench        # vitest benchmarks (packages/agent/benches)
+```
+
+## Benchmarks
+
+Benchmarks live in [`packages/agent/benches`](./packages/agent/benches) and run with `vitest bench`. They need no API key: `callModel` benchmarks replay canned streaming responses through a fake HTTP client. [CodSpeed](https://codspeed.io) runs them on every pull request ([`.github/workflows/codspeed.yaml`](./.github/workflows/codspeed.yaml)) and reports performance changes against `main`.
+
+To measure locally with the CodSpeed CLI:
+
+```bash
+codspeed run -m simulation -- pnpm run bench
 ```
 
 Turbo caches task results; re-running an unchanged task replays cached output.
