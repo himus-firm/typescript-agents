@@ -8,6 +8,7 @@
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e",
     "test:watch": "turbo run test:watch",
+    "bench": "pnpm --filter @openrouter/agent run bench",
     "lint": "turbo run lint",
     "lint:fix": "biome check --write packages/*/src packages/*/tests",
     "typecheck": "turbo run typecheck",
